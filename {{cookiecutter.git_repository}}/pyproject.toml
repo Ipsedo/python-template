@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.11.32,<0.12"]
+requires = ["uv_build>=0.13.8,<0.14"]
 build-backend = "uv_build"
 
 [project]
@@ -12,16 +12,18 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "mypy>=2.3.0",
-    "pre-commit>=4.6.1",
-    "pylint>=4.0.6",
-    "pytest>=9.1.1",
-    "setuptools>=83.0.0",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pylint>=4.1.5",
+    "pytest>=9.2.0",
+    "setuptools>=84.2.1",
 ]
+
+[project.scripts]
+{{cookiecutter.python_package.replace('_', '-')}} = "{{cookiecutter.python_package}}.__main__:main"
 
 [tool.uv.build-backend]
 module-name = "{{cookiecutter.python_package}}"
-module-root = ""
 
 [tool.black]
 line-length = 79

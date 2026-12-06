@@ -1,0 +1,40 @@
+# Generates a project from the template, then runs the CI of that project
+
+name: Template continuous integration
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+permissions:
+  contents: read
+
+jobs:
+  template_ci:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+    # The `uses:` steps of the generated workflow cannot be replayed, so
+    # Python is set up here: keep the same version as in
+    # {{cookiecutter.git_repository}}/.github/workflows/ (the script below
+    # fails if they differ).
+    - name: Set up Python 3.14
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.14"
+    - name: Install cookiecutter
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install -r requirements.txt
+    - name: Generate a project from the template
+      run: |
+        python -m cookiecutter --no-input --output-dir "$RUNNER_TEMP/generated" .
+    # The commands are not copied here: the script reads the workflows of
+    # the generated project and executes their `run:` steps.
+    - name: Run the CI of the generated project
+      run: |
+        python .github/scripts/run_generated_ci.py "$RUNNER_TEMP"/generated/*/
